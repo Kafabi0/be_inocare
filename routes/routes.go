@@ -16,4 +16,19 @@ func SetupRoutes(r *gin.Engine) {
 
     r.POST("/register", controllers.RegisterUser)
 r.POST("/login", controllers.LoginUser)
+ r.POST("/transaksi", controllers.CreateTransaksi)
+    r.GET("/transaksi", controllers.GetTransaksi)
+
+    r.GET("/chart/bar", controllers.GetBarChart)         
+    r.GET("/chart/pie", controllers.GetPieChartPerBulan) 
+r.GET("/pasien", controllers.GetAllPasien)
+r.GET("/pasien/:id", controllers.GetPasienByID)
+r.POST("/pasien", controllers.CreatePasien)
+r.PUT("/pasien/:id", controllers.UpdatePasien)
+r.DELETE("/pasien/:id", controllers.DeletePasien)
+
+// Chart transaksi per pasien
+r.GET("/pasien/:id/chart", controllers.GetChartTransaksiPasien)
+r.GET("/pasien/:id/pie", controllers.GetPieTransaksiPasien)
+
 }
