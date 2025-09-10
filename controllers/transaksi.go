@@ -5,25 +5,32 @@ import (
 	"BE2/models"
 	"github.com/gin-gonic/gin"
 	"net/http"
+	"fmt"
+	// "time"
+
 )
 
 // ==================== TRANSAKSI CRUD ====================
 
 // POST /transaksi
 func CreateTransaksi(c *gin.Context) {
-	var t models.Transaksi
-	if err := c.ShouldBindJSON(&t); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-		return
-	}
+    var t models.Transaksi
+    if err := c.ShouldBindJSON(&t); err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Bind gagal", "detail": err.Error()})
+        return
+    }
 
-	if err := config.DB.Create(&t).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
+    fmt.Printf("DEBUG Transaksi: %+v\n", t) // <-- tambahkan log
 
-	c.JSON(http.StatusOK, t)
+    if err := config.DB.Create(&t).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "DB gagal", "detail": err.Error()})
+        return
+    }
+
+    c.JSON(http.StatusCreated, t)
 }
+
+
 
 // GET /transaksi
 func GetTransaksi(c *gin.Context) {
