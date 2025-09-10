@@ -33,5 +33,6 @@ r.GET("/chart/pie", controllers.GetPieChartPerBulan)
 // Chart per pasien
 r.GET("/pasien/:id/chart", controllers.GetChartTransaksiPasien)
 r.GET("/pasien/:id/pie", controllers.GetPieTransaksiPasien)
+r.Static("/uploads", "./uploads")
 
 }
