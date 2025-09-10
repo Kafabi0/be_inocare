@@ -1,6 +1,7 @@
 package models
 
 import "gorm.io/gorm"
+import "time"
 
 type Pasien struct {
     gorm.Model
@@ -17,7 +18,13 @@ type Pasien struct {
 
 type Transaksi struct {
     gorm.Model
-    PasienID         uint   `json:"pasien_id"`
-    Total            int    `json:"total"`
-    TanggalTransaksi string `json:"tanggal_transaksi"` // format YYYY-MM-DD
+    PasienID         uint      `json:"pasien_id"`
+    Pasien           Pasien    `json:"pasien" gorm:"foreignKey:PasienID"`
+    Total            int       `json:"total"`
+    TanggalTransaksi time.Time `json:"tanggal_transaksi"`
+}
+
+type ChartData struct {
+    Bulan string `json:"bulan"`
+    Total int    `json:"total"`
 }
